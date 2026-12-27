@@ -1,6 +1,4 @@
-# Build output (Vite)
-docs/
-docs
+# Build output (docs/ é a pasta publicada e vai para o repositório)
 dist/
 .vite/
 

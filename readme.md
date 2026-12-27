@@ -6,11 +6,40 @@ Este repositório é um fork do projeto original **Picuino Pneumatic Simulator**
 
 O **Picuino Pneumatic Simulator** é uma ferramenta interativa baseada na web para simulação de circuitos pneumáticos, voltada para fins educacionais e experimentação.
 
+## ▶️ Como usar
+
+O programa pronto está em `docs/`: abra `docs/index.html` com duplo clique ou publique a pasta inteira. Funciona sem internet.
+
+Para alterar e gerar de novo (precisa do Node.js 20.19 ou mais novo):
+
+```bash
+npm install
+npm run dev      # abre em modo de desenvolvimento
+npm run build    # gera docs/
+```
+
+## 🧱 Organização do código
+
+O programa foi reescrito em Vue 3, com o mesmo visual do Ladder PLC Studio. O modelo físico e o formato dos arquivos continuam os mesmos: circuitos salvos antes abrem normalmente.
+
+| Pasta | Conteúdo |
+|---|---|
+| `src/model/` | componentes pneumáticos, simulação, desenho e formato dos arquivos |
+| `src/editor/` | estado do editor: seleção, ferramentas, histórico, arquivos, teclado |
+| `src/shell/` | barras, painéis (Componentes, Propriedades, Diagrama trajeto-passo) e diálogos |
+| `src/ui/` | biblioteca de componentes de interface, com tema claro e escuro |
+| `src/i18n/` | textos em português, espanhol e inglês |
+| `src/examples/` | circuitos de exemplo |
+
 ## ✨ Funcionalidades
 
 Este fork deixa o simulador mais simples de usar e mais confortável para montar circuitos:
 
-* Interface em português do Brasil
+* Interface em português do Brasil, espanhol e inglês
+* Componentes numa barra lateral: clique para escolher ou arraste para o desenho
+* Painel de propriedades do componente selecionado
+* Tema claro e escuro, com cor de destaque à escolha
+* Painéis que podem ir para qualquer lado da tela
 * Grade na área de desenho para facilitar o alinhamento dos componentes
 * Zoom para aproximar ou afastar o circuito
 * Movimentação da área de desenho para navegar melhor pelo projeto
@@ -45,6 +74,8 @@ Este projeto continua sob a licença **GNU General Public License v3.0 (GPL-3.0)
 Você pode redistribuir e/ou modificar este software de acordo com os termos da licença publicada pela Free Software Foundation, na versão 3 da licença ou (a seu critério) qualquer versão posterior.
 
 Este programa é distribuído na expectativa de ser útil, mas **SEM QUALQUER GARANTIA**, incluindo garantias implícitas de comercialização ou adequação a um propósito específico.
+
+O texto completo está em [LICENSE](LICENSE). As fontes (Selawik e IBM Plex, SIL OFL 1.1), os ícones (Fluent UI System Icons, MIT) e o Vue 3 (MIT) mantêm as próprias licenças, reunidas em `docs/LICENCAS.txt`.
 
 Para mais detalhes, consulte:
 [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)

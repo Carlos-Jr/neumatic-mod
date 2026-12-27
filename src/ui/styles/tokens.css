@@ -1,0 +1,144 @@
+/* Tokens da biblioteca. Referência: WinUI 3 (Fluent Design 2).
+
+   O tema é escolhido por data-theme="light" ou "dark", na página inteira
+   (<html>) ou só num trecho. Para mudar a cor de destaque use --ui-brand ou o
+   argumento `color` dos componentes: os tons derivados (hover, texto sobre a
+   cor, fundo suave) são calculados no fim deste arquivo. */
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+
+  /* superfícies, da base ao plano mais alto */
+  --ui-bg: #eef3f9;              /* fundo da janela */
+  --ui-base: #f3f3f3;            /* rodapé de diálogo, faixas */
+  --ui-layer: #f9f9f9;           /* painéis */
+  --ui-card: #ffffff;            /* cartões, menus, documento */
+  --ui-smoke: rgba(0, 0, 0, .3); /* véu atrás dos diálogos */
+
+  /* preenchimento dos controles */
+  --ui-control: #ffffff;
+  --ui-control-hover: #f6f6f6;
+  --ui-control-press: #f0f0f0;
+  --ui-control-off: #f5f5f5;
+  --ui-subtle-hover: rgba(0, 0, 0, .045);
+  --ui-subtle-press: rgba(0, 0, 0, .028);
+
+  /* traços */
+  --ui-stroke: rgba(0, 0, 0, .0803);
+  --ui-stroke-control: rgba(0, 0, 0, .12);
+  --ui-stroke-bottom: rgba(0, 0, 0, .22);
+  --ui-stroke-strong: #868686;
+  --ui-stroke-flyout: rgba(0, 0, 0, .1);
+
+  /* texto */
+  --ui-ink: #1b1b1b;
+  --ui-ink-2: #5d5d5d;
+  --ui-ink-3: #6b6b6b;
+  --ui-ink-off: #a0a0a0;
+
+  /* destaque e estados */
+  --ui-accent: var(--ui-brand, #005fb8);
+  --ui-success: #0f7b0f;
+  --ui-success-soft: #dff6dd;
+  --ui-success-bright: #16a34a;
+  --ui-danger: #c42b1c;
+  --ui-danger-soft: #fde7e9;
+  --ui-warning: #9d5d00;
+  --ui-warning-soft: #fff4ce;
+
+  /* para onde os tons derivados caminham */
+  --ui-tone-hover: #ffffff;
+  --ui-text-min-l: 0;
+  --ui-text-max-l: .47;
+
+  /* elevação e foco */
+  --ui-shadow-card: 0 2px 4px rgba(0, 0, 0, .04);
+  --ui-shadow-flyout: 0 8px 16px rgba(0, 0, 0, .14);
+  --ui-shadow-window: 0 2px 10px rgba(0, 0, 0, .12), 0 16px 36px rgba(0, 0, 0, .2);
+  --ui-shadow-dialog: 0 2px 21px rgba(0, 0, 0, .15), 0 32px 64px rgba(0, 0, 0, .19);
+  --ui-focus: 0 0 0 1px #ffffff, 0 0 0 3px #1b1b1b;
+  --ui-focus-inset: inset 0 0 0 2px #1b1b1b, inset 0 0 0 3px #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ui-bg: #1b1e23;
+  --ui-base: #202327;
+  --ui-layer: #25282d;
+  --ui-card: #2b2f35;
+  --ui-smoke: rgba(0, 0, 0, .55);
+
+  --ui-control: #353a41;
+  --ui-control-hover: #3d434b;
+  --ui-control-press: #30353b;
+  --ui-control-off: #2a2e33;
+  --ui-subtle-hover: rgba(255, 255, 255, .07);
+  --ui-subtle-press: rgba(255, 255, 255, .04);
+
+  --ui-stroke: rgba(255, 255, 255, .1);
+  --ui-stroke-control: rgba(255, 255, 255, .14);
+  --ui-stroke-bottom: rgba(255, 255, 255, .1);
+  --ui-stroke-strong: #9aa0a8;
+  --ui-stroke-flyout: rgba(255, 255, 255, .13);
+
+  --ui-ink: #f3f4f6;
+  --ui-ink-2: #c6cad0;
+  --ui-ink-3: #a4aab2;
+  --ui-ink-off: #747a83;
+
+  --ui-accent: var(--ui-brand, #4cb5ff);
+  --ui-success: #6ccb5f;
+  --ui-success-soft: #21402a;
+  --ui-success-bright: #3ecf6e;
+  --ui-danger: #ff8f87;
+  --ui-danger-soft: #4d2a2b;
+  --ui-warning: #f5c451;
+  --ui-warning-soft: #463a1d;
+
+  --ui-tone-hover: #ffffff;
+  --ui-text-min-l: .78;
+  --ui-text-max-l: 1;
+
+  --ui-shadow-card: 0 2px 4px rgba(0, 0, 0, .2);
+  --ui-shadow-flyout: 0 8px 16px rgba(0, 0, 0, .4);
+  --ui-shadow-window: 0 2px 10px rgba(0, 0, 0, .35), 0 16px 36px rgba(0, 0, 0, .5);
+  --ui-shadow-dialog: 0 2px 21px rgba(0, 0, 0, .4), 0 32px 64px rgba(0, 0, 0, .5);
+  --ui-focus: 0 0 0 1px #1b1e23, 0 0 0 3px #ffffff;
+  --ui-focus-inset: inset 0 0 0 2px #ffffff, inset 0 0 0 3px #1b1e23;
+}
+
+:root {
+  --ui-font: "Segoe UI Variable Text", "Segoe UI", "Selawik", system-ui, sans-serif;
+  --ui-font-display: "Segoe UI Variable Display", "Segoe UI", "Selawik", system-ui, sans-serif;
+  --ui-font-mono: "IBM Plex Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
+
+  --ui-radius-s: 2px;    /* barras e indicadores */
+  --ui-radius: 4px;      /* botões, campos, itens de lista */
+  --ui-radius-l: 8px;    /* cartões, menus, diálogos, janelas */
+
+  --ui-fast: 83ms cubic-bezier(0, 0, 0, 1);
+  --ui-normal: 167ms cubic-bezier(0, 0, 0, 1);
+}
+
+/* Tons derivados do destaque. Recalculados em todo elemento que troca o tema
+   ou recebe `color` (classe ui-tinted), para valerem também nos filhos.
+   O texto sobre a cor vira branco ou preto conforme a luminância (WCAG):
+   qualquer cor passada tem contraste de pelo menos 4,5:1. */
+:root, [data-theme], .ui-tinted {
+  --ui-accent-hover: color-mix(in srgb, var(--ui-accent) 90%, var(--ui-tone-hover));
+  --ui-accent-press: color-mix(in srgb, var(--ui-accent) 80%, var(--ui-tone-hover));
+  --ui-accent-soft: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-card));
+  --ui-accent-text: oklch(from var(--ui-accent) clamp(var(--ui-text-min-l), l, var(--ui-text-max-l)) c h);
+  --ui-on-accent: color(from var(--ui-accent) srgb-linear
+    clamp(0, (.183 - (.2126 * r + .7152 * g + .0722 * b)) * 9999, 1)
+    clamp(0, (.183 - (.2126 * r + .7152 * g + .0722 * b)) * 9999, 1)
+    clamp(0, (.183 - (.2126 * r + .7152 * g + .0722 * b)) * 9999, 1));
+}
+:root, [data-theme] {
+  --ui-danger-hover: color-mix(in srgb, var(--ui-danger) 90%, #000000);
+  --ui-on-danger: color(from var(--ui-danger) srgb-linear
+    clamp(0, (.183 - (.2126 * r + .7152 * g + .0722 * b)) * 9999, 1)
+    clamp(0, (.183 - (.2126 * r + .7152 * g + .0722 * b)) * 9999, 1)
+    clamp(0, (.183 - (.2126 * r + .7152 * g + .0722 * b)) * 9999, 1));
+}

@@ -1,0 +1,16 @@
+/* Base da aplicação. As cores da interface vêm da biblioteca (src/ui/styles/tokens.css);
+   as do desenho, de src/model/palette.js. */
+:root { font-size: 14px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--ui-font); font-size: 1rem; background: var(--ui-bg); color: var(--ui-ink);
+  overflow: hidden; -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+input, select { font: inherit; color: inherit; }
+button:focus { outline: none; }
+button:focus-visible, [tabindex]:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+.mono { font-family: var(--ui-font-mono); font-variant-numeric: tabular-nums; }
+.spacer { flex: 1; }
+kbd { font: 400 11px/1.4 var(--ui-font-mono); color: var(--ui-ink-2); }

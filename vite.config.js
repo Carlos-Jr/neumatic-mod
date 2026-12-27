@@ -1,37 +1,43 @@
-import { resolve } from 'path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import { notices } from './scripts/licencas.mjs';
+
+/* O programa compilado abre com duplo clique (file://), sem servidor. M√≥dulos
+   ES n√£o carregam assim: o pacote sai num script √∫nico, comum e adiado. */
+function openFromDisk() {
+  return {
+    name: 'abrir-do-disco',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: html => html
+        .replace(/<script type="module" crossorigin/g, '<script defer')
+        .replace(/<link rel="stylesheet" crossorigin/g, '<link rel="stylesheet"'),
+    },
+  };
+}
+
+/* Licen√ßa do programa e de tudo que vai no pacote. */
+function licenseFile() {
+  return {
+    name: 'licencas',
+    apply: 'build',
+    generateBundle() { this.emitFile({ type: 'asset', fileName: 'LICENCAS.txt', source: notices() }); },
+  };
+}
 
 export default defineConfig({
   base: './',
-  root: 'source',
+  plugins: [vue(), openFromDisk(), licenseFile()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: {
-    outDir: resolve(__dirname, 'docs'),
-    emptyOutDir: true, // Limpia la carpeta build antes de construir
-    
-    rollupOptions: {
-        
-      input: {
-        main: resolve(__dirname, 'source/index.html'), // Entrada principal
-      },        
-        
-      output: {
-        // Deshabilita la divisiÛn autom·tica de chunks din·micos
-        inlineDynamicImports: true,
-        
-        // Define el formato de salida
-        format: 'iife',
-        
-        // Opcional: Personaliza el nombre del archivo de salida
-        entryFileNames: `neumatic.js`,
-        
-        // Opcional: Personaliza el nombre del archivo CSS si tambiÈn se incluye CSS
-        assetFileNames: (assetInfo) => {
-          if (assetInfo.name.endsWith('.css')) {
-            return 'neumatic.css';
-          }
-          return 'assets/[name].[extname]';
-        },
-      },
-    },
+    outDir: 'docs', // pasta publicada
+    emptyOutDir: true,
+    target: ['chrome119', 'firefox128', 'safari18'],
+    modulePreload: false,
+    assetsInlineLimit: 0,
+    cssCodeSplit: false, // uma folha de estilo s√≥, carregada antes do script
+    rollupOptions: { output: { format: 'iife' } },
   },
 });
