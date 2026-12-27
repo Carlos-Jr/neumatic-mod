@@ -9,6 +9,7 @@ import { history } from './history.js';
 import { keyboard } from './keyboard.js';
 import { language } from './language.js';
 import { pointer } from './pointer.js';
+import { properties } from './properties.js';
 import { selection } from './selection.js';
 import { simulation } from './simulation.js';
 import { editor } from './store.js';
@@ -18,7 +19,7 @@ import { view } from './view.js';
 /* defineProperties mantém os getters das fatias */
 Object.assign(editor, {
   rev: 0, // sobe a cada alteração do esquema (o modelo não é reativo)
-  tools, pointer, keyboard, selection, clipboard, history, simulation, files, view, language, comparison,
+  tools, pointer, keyboard, selection, clipboard, history, simulation, files, view, language, comparison, properties,
 });
 
 export { editor };

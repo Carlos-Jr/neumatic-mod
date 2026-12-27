@@ -1,7 +1,7 @@
 /* Simulador pneumático. Derivado do Picuino Pneumatic Simulator,
    Copyright © 2025 Carlos Félix Pardo Martín. Modificado por Carlos Dias Jr (2026).
    GPL-3.0-or-later: veja LICENSE. */
-/* Retrato da seleção para o painel de propriedades. O modelo não é reativo:
+/* Retrato da seleção para a janela de propriedades. O modelo não é reativo:
    a cada alteração (editor.rev) sai um objeto novo. */
 import { computed } from 'vue';
 import { editor } from '@/editor/index.js';

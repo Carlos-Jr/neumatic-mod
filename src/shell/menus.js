@@ -45,7 +45,7 @@ function editMenu() {
     tool('eSelect', 'Select', 'cursor'),
     tool('eMove', 'Move', 'move', 'M'),
     tool('eFlip', 'Flip', 'flip'),
-    tool('eOptions', 'Options', 'settings', 'O'),
+    item('eOptions', () => editor.properties.request(), { icon: 'settings', shortcut: 'O', checked: editor.properties.open || undefined }),
     tool('eDelete', 'Delete', 'trash', 'D'),
   ];
 }

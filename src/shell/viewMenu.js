@@ -13,7 +13,7 @@ export function viewMenu({ item, theme, isShown, togglePanel, resetLayout }) {
   const panel = (key, id, icon) => item(key, () => togglePanel(id), { icon, checked: isShown(id) || undefined });
   return [
     panel('palette', 'palette', 'grid'),
-    panel('properties', 'props', 'settings'),
+    item('properties', () => editor.properties.toggle(), { icon: 'settings', checked: editor.properties.open || undefined }),
     panel('motionTitle', 'motion', 'activity'),
     item('layoutReset', resetLayout, { icon: 'restart' }),
     { sep: true },

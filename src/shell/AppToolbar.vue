@@ -17,6 +17,8 @@ const TOOLS = [
 const sim = editor.simulation;
 const time = computed(() => (sim.elapsed / 1000).toFixed(2) + ' s');
 const tip = (label, key) => t(label) + (key ? ' (' + key + ')' : '');
+/* propriedades abrem uma janela; as outras são ferramentas do ponteiro */
+const pick = id => (id === 'Options' ? editor.properties.request() : editor.tools.select(id));
 </script>
 
 <template>
@@ -30,7 +32,7 @@ const tip = (label, key) => t(label) + (key ? ' (' + key + ')' : '');
     <ui-tool-button icon="redo" :title="tip('eRedo', 'Ctrl+Y')" :disabled="!editor.history.redoCount" @click="editor.history.redo()" />
     <ui-tool-sep />
     <ui-tool-button v-for="tool in TOOLS" :key="tool.id" :data-tool="tool.id" :icon="tool.icon" :title="tip(tool.label, tool.key)"
-      :active="editor.tools.current === tool.id" @click="editor.tools.select(tool.id)" />
+      :active="editor.tools.current === tool.id || (tool.id === 'Options' && editor.properties.open)" @click="pick(tool.id)" />
     <ui-tool-sep />
     <ui-tool-button data-sim="play" :icon="sim.active ? 'pause' : 'play'" :label="t(sim.active ? 'sPause' : 'sInit')"
       :title="tip(sim.active ? 'sPause' : 'sInit', 'F9')" @click="sim.toggle()" />

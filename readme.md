@@ -26,7 +26,7 @@ O programa foi reescrito em Vue 3, com o mesmo visual do Ladder PLC Studio. O mo
 |---|---|
 | `src/model/` | componentes pneumáticos, simulação, desenho e formato dos arquivos |
 | `src/editor/` | estado do editor: seleção, ferramentas, histórico, arquivos, teclado |
-| `src/shell/` | barras, painéis (Componentes, Propriedades, Diagrama trajeto-passo) e diálogos |
+| `src/shell/` | barras, painéis (Componentes, Diagrama trajeto-passo), janela de propriedades e diálogos |
 | `src/ui/` | biblioteca de componentes de interface, com tema claro e escuro |
 | `src/i18n/` | textos em português, espanhol e inglês |
 | `src/examples/` | circuitos de exemplo |
@@ -37,7 +37,7 @@ Este fork deixa o simulador mais simples de usar e mais confortável para montar
 
 * Interface em português do Brasil, espanhol e inglês
 * Componentes numa barra lateral: clique para escolher ou arraste para o desenho
-* Painel de propriedades do componente selecionado
+* Janela de propriedades do componente (duplo clique, Enter ou tecla `O`)
 * Tema claro e escuro, com cor de destaque à escolha
 * Painéis que podem ir para qualquer lado da tela
 * Grade na área de desenho para facilitar o alinhamento dos componentes

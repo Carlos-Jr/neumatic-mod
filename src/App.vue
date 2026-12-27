@@ -15,7 +15,7 @@ import ComponentPalette from '@/shell/ComponentPalette.vue';
 import { dialog } from '@/shell/dialogs.js';
 import { dock, panels } from '@/shell/layout.js';
 import MotionPanel from '@/shell/MotionPanel.vue';
-import PropertiesPanel from '@/shell/PropertiesPanel.vue';
+import PropertiesWindow from '@/shell/PropertiesWindow.vue';
 import StatusBar from '@/shell/StatusBar.vue';
 import TitleBar from '@/shell/TitleBar.vue';
 
@@ -56,11 +56,11 @@ onBeforeUnmount(() => {
     <app-toolbar />
     <ui-dock v-model:layout="dock.layout" :panels="panels">
       <template #palette><component-palette /></template>
-      <template #props><properties-panel /></template>
       <template #motion><motion-panel /></template>
       <canvas-view />
     </ui-dock>
     <status-bar />
+    <properties-window v-if="editor.properties.open" />
     <about-dialog v-if="dialog.open === 'about'" @close="dialog.open = ''" />
     <compare-dialog v-if="dialog.open === 'compare'" @close="dialog.open = ''" />
     <ui-dialog-host />

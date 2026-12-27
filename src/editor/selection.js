@@ -36,7 +36,7 @@ export const selection = {
     changed();
   },
 
-  /* Posição digitada no painel; `end` é 'init' ou 'end' nos tubos. */
+  /* Posição digitada na janela de propriedades; `end` é 'init' ou 'end' nos tubos. */
   setPosition(comp, axis, value, end) {
     const pos = end ? { ...comp[end] } : { x: comp.x, y: comp.y };
     if (pos[axis] === value) return;

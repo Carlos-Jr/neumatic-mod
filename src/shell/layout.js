@@ -8,7 +8,7 @@ import { t } from '@/i18n/index.js';
 
 const KEY = 'neumatic.layout.v1';
 const defaults = () => createDockLayout({
-  panels: { palette: { side: 'left' }, props: { side: 'right' }, motion: { side: 'bottom', visible: false } },
+  panels: { palette: { side: 'left' }, motion: { side: 'bottom', visible: false } },
   size: { left: 260, right: 250, bottom: 190 },
 });
 
@@ -17,10 +17,27 @@ watch(() => dock.layout, value => saveDockLayout(KEY, value), { deep: true });
 
 export const panels = computed(() => [
   { id: 'palette', title: t('palette'), icon: 'grid' },
-  { id: 'props', title: t('properties'), icon: 'settings' },
   { id: 'motion', title: t('motionTitle'), short: t('motionShort'), icon: 'activity' },
 ]);
 
 export const isShown = id => dock.layout.panels[id].visible;
 export const togglePanel = id => { dock.layout.panels[id].visible = !dock.layout.panels[id].visible; };
-export const resetLayout = () => { dock.layout = defaults(); };
+export const resetLayout = () => {
+  dock.layout = defaults();
+  propsWindow.rect = propsDefault();
+};
+
+/* Lugar da janela de propriedades: canto direito do desenho, até ser arrastada. */
+const PROPS_KEY = 'neumatic.properties.v1';
+const propsDefault = () => ({ x: window.innerWidth - 316, y: 104, w: 300, h: 330 });
+function loadProps() {
+  try {
+    const rect = JSON.parse(localStorage.getItem(PROPS_KEY));
+    if (rect && ['x', 'y', 'w', 'h'].every(k => Number.isFinite(rect[k]))) return rect;
+  } catch { /* sem armazenamento: usa o padrão */ }
+  return propsDefault();
+}
+export const propsWindow = reactive({ rect: loadProps() });
+watch(() => propsWindow.rect, rect => {
+  try { localStorage.setItem(PROPS_KEY, JSON.stringify(rect)); } catch { /* sem armazenamento */ }
+});

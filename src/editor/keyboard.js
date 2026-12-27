@@ -29,12 +29,16 @@ const PLAIN = {
   s: () => editor.simulation.step(),
   m: () => editor.tools.select('Move'),
   d: () => editor.tools.select('Delete'),
-  o: () => editor.tools.select('Options'),
+  o: () => editor.properties.request(),
   g: () => editor.view.toggleGrid(),
   t: () => editor.tools.draw('Pipe'),
   c: () => editor.tools.draw('Compressor'),
   e: () => editor.tools.draw('Escape'),
-  escape: () => editor.tools.cancel(),
+  enter: () => { if (editor.selection.list().length) editor.properties.open = true; },
+  escape: () => {
+    editor.properties.hide();
+    editor.tools.cancel();
+  },
   delete: remove,
   backspace: remove,
 };

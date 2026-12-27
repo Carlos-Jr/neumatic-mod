@@ -86,10 +86,9 @@ const onComponent = {
     editor.history.push();
     comp.flip();
   },
-  async Options(comp) {
-    if (!comp.constructor.option) return;
-    await editor.selection.askOption(comp);
-    if (editor.tools.current === 'Options') editor.tools.current = null;
+  Options(comp) {
+    editor.tools.current = null;
+    editor.properties.edit(comp);
   },
 };
 
@@ -170,6 +169,15 @@ export const pointer = {
     engine.components.forEach(c => { if (compInRect(c, x1, y1, x2, y2)) c.selected = true; });
     editor.view.selectionRect = null;
     changed();
+  },
+
+  /* Duplo clique abre as propriedades. Com a simulação rodando não, porque
+     cliques seguidos numa válvula são acionamentos. */
+  double(ev) {
+    const tool = editor.tools.current;
+    if (editor.simulation.active || (tool !== null && tool !== 'Select')) return;
+    const comp = hit(locate(ev));
+    if (comp) editor.properties.edit(comp);
   },
 
   leave() {

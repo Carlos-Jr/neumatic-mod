@@ -8,10 +8,15 @@ defineEmits(['close']);
 
 <template>
 
-  <ui-dialog class="about" title="neumatic-mod v2.7" icon="info" :width="560" @close="$emit('close')">
+  <ui-dialog class="about" :title="t('appName') + ' · neumatic-mod v2.7'" icon="info" :width="560" @close="$emit('close')">
+    <ui-alert class="about-base" color="accent">
+      {{ t('aboutBase') }}{{ ' ' }}
+      <a href="https://www.picuino.com/neumatic/index.html" target="_blank"><strong>Picuino Pneumatic Simulator</strong></a>,
+      {{ t('aboutBy') }} <strong>Carlos Félix Pardo Martín</strong>.
+    </ui-alert>
     <p>
-      Este é um fork do <strong>Picuino Pneumatic Simulator</strong> com melhorias
-      e novas funcionalidades desenvolvidas por
+      O simulador pneumático, os símbolos e os circuitos de exemplo vêm do projeto original.
+      Esta versão modificada (fork) traz melhorias e novas funcionalidades desenvolvidas por
       <a href="https://github.com/Carlos-Jr" target="_blank">Carlos Jr</a>.
     </p>
     <p>
@@ -22,7 +27,7 @@ defineEmits(['close']);
       de usabilidade.
     </p>
     <p><strong>Repositório deste fork:</strong>{{ ' ' }}
-      <a href="https://github.com/Carlos-Jr" target="_blank">github.com/Carlos-Jr</a>
+      <a href="https://github.com/Carlos-Jr/neumatic-mod" target="_blank">github.com/Carlos-Jr/neumatic-mod</a>
     </p>
     <hr />
     <p><strong>Projeto original:</strong>{{ ' ' }}
@@ -45,6 +50,7 @@ defineEmits(['close']);
 </template>
 
 <style>
+.about .about-base { margin-bottom: 12px; }
 .about .ui-dialog-body p { margin: 0 0 10px; line-height: 1.5; }
 .about .ui-dialog-body a { color: var(--ui-accent-text); }
 .about .ui-dialog-body hr { border: 0; border-top: 1px solid var(--ui-stroke); margin: 14px 0; }
