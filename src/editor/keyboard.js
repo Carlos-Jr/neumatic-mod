@@ -37,7 +37,7 @@ const PLAIN = {
   enter: () => { if (editor.selection.list().length) editor.properties.open = true; },
   escape: () => {
     editor.properties.hide();
-    editor.tools.cancel();
+    editor.tools.back();
   },
   delete: remove,
   backspace: remove,

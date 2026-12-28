@@ -2,6 +2,7 @@
    Copyright © 2025 Carlos Félix Pardo Martín. Modificado por Carlos Dias Jr (2026).
    GPL-3.0-or-later: veja LICENSE. */
 import { canvasScale, grid, textFont } from './constants.js';
+import { drawCylinderLetters } from './motion.js';
 import { colors } from './palette.js';
 
 // view (lida a cada draw): { pan:{x,y}, zoom, showGrid, ghost, selectionRect }
@@ -33,6 +34,7 @@ export class Renderer {
     if (view.showGrid) this.drawGrid(logW, logH);
 
     for (const comp of this.engine.components) comp.draw(ctx);
+    drawCylinderLetters(ctx, this.engine);
 
     if (view.ghost) {
       ctx.globalAlpha = 0.4;

@@ -9,6 +9,6 @@ export * from './componentTypes.js';
 export { ComponentBase, newStamp, compInRect } from './ComponentBase.js';
 export { Engine, Node } from './Engine.js';
 export { Renderer } from './Renderer.js';
-export { MotionRecorder, drawMotion } from './motion.js';
+export { MotionRecorder, cylinderLetter, drawMotion, motionRange } from './motion.js';
 export { cyrb53, parseSchematic, serializeSchematic } from './fileFormat.js';
 export { compareFiles } from './compare.js';

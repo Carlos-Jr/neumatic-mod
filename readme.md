@@ -43,6 +43,9 @@ Este fork deixa o simulador mais simples de usar e mais confortável para montar
 * Grade na área de desenho para facilitar o alinhamento dos componentes
 * Zoom para aproximar ou afastar o circuito
 * Movimentação da área de desenho para navegar melhor pelo projeto
+* Tubulação desenhada em sequência, clicando ponto a ponto
+* Diagrama trajeto-passo com escala de tempo ajustável e barra para voltar no tempo
+* Cilindros identificados por letra (A, B, C…) no desenho e no diagrama
 * Copiar e colar componentes
 * Feedback visual para posicionar, mover, deletar, modificar e espelhar componentes
 * Controles de simulação com play, pause, próximo passo e reiniciar

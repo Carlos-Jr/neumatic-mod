@@ -28,7 +28,7 @@ onMounted(() => {
       <p v-if="!info.count" class="props-empty">{{ t('propEmpty') }}</p>
       <template v-else>
         <template v-if="info.count === 1">
-          <div class="props-type"><span>{{ t('propType') }}</span><b>{{ t(nameKey(info.type)) }}</b></div>
+          <div class="props-type"><span>{{ t('propType') }}</span><b>{{ t(nameKey(info.type)) }}{{ info.letter && ' ' + info.letter }}</b></div>
           <div v-for="p in info.points" :key="info.id + (p.end || '')" class="props-pos">
             <span v-if="p.label" class="props-sub">{{ t(p.label) }}</span>
             <ui-field label="X"><ui-number lazy size="small" step="10" :model-value="p.x" @update:model-value="move(p, 'x', $event)" /></ui-field>

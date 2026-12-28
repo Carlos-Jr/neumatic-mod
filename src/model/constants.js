@@ -26,8 +26,9 @@ export const ZOOM_MAX = 5.0;
 export const ZOOM_STEP = 0.1;
 export const undoMaxDepth = 100;
 
-export const motionWindowMs = 12000; // janela visível do diagrama
-export const motionKeepMs = 60000; // retenção das amostras
+export const motionWindowMs = 10000; // janela visível do diagrama (padrão)
+export const motionWindows = [5000, 10000, 30000, 60000]; // escalas de tempo oferecidas
+export const motionKeepMs = 600000; // retenção das amostras: até onde dá para voltar no diagrama
 
 export function snap(v, gr = grid) {
   return Math.round(v / gr) * gr;

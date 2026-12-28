@@ -4,7 +4,8 @@
 /* Retrato da seleção para a janela de propriedades. O modelo não é reativo:
    a cada alteração (editor.rev) sai um objeto novo. */
 import { computed } from 'vue';
-import { editor } from '@/editor/index.js';
+import { editor, engine } from '@/editor/index.js';
+import { cylinderLetter } from '@/model/index.js';
 
 const ids = new WeakMap();
 let next = 0;
@@ -27,7 +28,7 @@ export const info = computed(() => {
   const [comp] = list;
   const key = comp.constructor.option?.key;
   return {
-    count: 1, flippable, comp, id: idOf(comp), type: comp.type,
+    count: 1, flippable, comp, id: idOf(comp), type: comp.type, letter: cylinderLetter(engine, comp),
     points: comp.type === 'Pipe'
       ? [{ end: 'init', label: 'propStart', ...comp.init }, { end: 'end', label: 'propEnd', ...comp.end }]
       : [{ end: null, label: '', x: comp.x, y: comp.y }],

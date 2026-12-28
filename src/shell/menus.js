@@ -74,14 +74,16 @@ function simulationMenu() {
   ];
 }
 
-const examplesMenu = () => EXAMPLE_GROUPS.map(group => ({
-  label: t(group.label),
-  items: group.items.map(([key, file]) => item(key, () => editor.files.loadExample(file))),
-}));
+/* uma lista só, com títulos, para não abrir um terceiro nível de menu */
+const examplesMenu = () => EXAMPLE_GROUPS.flatMap(group => [
+  { header: t(group.label) },
+  ...group.items.map(([key, file]) => item(key, () => editor.files.loadExample(file))),
+]);
 
 const helpMenu = () => [
-  item('tutorialEn', open('https://www.picuino.com/en/mecan-neumatic-index.html'), { icon: 'book' }),
-  item('tutorialEs', open('https://www.picuino.com/es/mecan-neumatic-index.html'), { icon: 'book' }),
+  { label: t('examplesMenu'), icon: 'folder-open', items: examplesMenu() },
+  item('tutorialSoon', null, { icon: 'book', disabled: true }), // falta o endereço do tutorial
+  { sep: true },
   item('repoFork', open('https://github.com/Carlos-Jr'), { icon: 'link' }),
   { sep: true },
   item('fAbout', () => { dialog.open = 'about'; }, { icon: 'info' }),
@@ -97,7 +99,6 @@ export const menus = computed(() => {
     { id: 'view', label: t('viewMenu'), items: viewMenu({ item, theme, isShown, togglePanel, resetLayout }) },
     { id: 'draw', label: t('drawMenu'), items: drawMenu() },
     { id: 'sim', label: t('simulateMenu'), items: simulationMenu() },
-    { id: 'examples', label: t('examplesMenu'), items: examplesMenu() },
     { id: 'help', label: t('helpMenu'), items: helpMenu() },
   ];
 });

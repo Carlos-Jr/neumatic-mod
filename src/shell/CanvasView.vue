@@ -50,7 +50,7 @@ onBeforeUnmount(() => {
   <main ref="box" class="sheet">
     <canvas ref="canvas" :style="{ cursor }" :aria-label="t('canvasLabel')"
       @pointerdown="editor.pointer.down($event)" @dblclick="editor.pointer.double($event)" @pointerleave="editor.pointer.leave()"
-      @contextmenu.prevent="editor.tools.cancel()" @wheel.prevent="editor.pointer.wheel($event)"
+      @contextmenu.prevent="editor.tools.back()" @wheel.prevent="editor.pointer.wheel($event)"
       @dragover="over" @drop="drop"></canvas>
   </main>
 </template>

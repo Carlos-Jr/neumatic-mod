@@ -53,7 +53,18 @@ export const tools = {
     editor.pointer.grabbing = false;
   },
 
-  /* Esc e botão direito: volta ao estado sem ferramenta. */
+  /* Esc e botão direito: com um tubo pela metade, encerra só o traçado (os
+     trechos prontos ficam); senão, larga a ferramenta. */
+  back() {
+    if (!gesture.pipe) {
+      this.cancel();
+      return;
+    }
+    this.abort();
+    changed();
+  },
+
+  /* Volta ao estado sem ferramenta. */
   cancel() {
     this.abort();
     editor.selection.clear();

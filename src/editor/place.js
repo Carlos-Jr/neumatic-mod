@@ -8,21 +8,33 @@ import { gesture } from './gesture.js';
 import { editor } from './store.js';
 import { ghostFor } from './tools.js';
 
-/* Tubo: o primeiro clique marca o início e o segundo o fim. */
+function startPipe(pos) {
+  editor.history.push(); // um passo de desfazer por trecho
+  gesture.pipeStart = pos;
+  gesture.pipe = componentFromData({ type: 'Pipe', init: pos, end: pos });
+  gesture.pipe.selected = true;
+  engine.addComponent(gesture.pipe);
+}
+
+/* Tubo: o primeiro clique marca o início e cada clique seguinte fecha um
+   trecho e começa outro dali. O traçado termina numa conexão existente ou num
+   segundo clique no mesmo ponto; Esc e botão direito também o encerram. */
 function placePipe(pos) {
-  if (!gesture.pipe) {
-    editor.history.push();
-    gesture.pipeStart = pos;
-    gesture.pipe = componentFromData({ type: 'Pipe', init: pos, end: pos });
-    gesture.pipe.selected = true;
-    engine.addComponent(gesture.pipe);
+  const pipe = gesture.pipe;
+  if (!pipe) {
+    startPipe(pos);
     return;
   }
-  const pipe = gesture.pipe;
   pipe.moveEnd(pos);
   pipe.selected = false;
-  if (pipe.init.x === pipe.end.x && pipe.init.y === pipe.end.y) engine.deleteComponent(pipe);
   Object.assign(gesture, { pipe: null, pipeStart: null });
+  const { init, end } = pipe;
+  if (init.x === end.x && init.y === end.y) {
+    engine.deleteComponent(pipe);
+    return;
+  }
+  const connected = engine.components.some(c => c !== pipe && c.vias().some(v => v.x === end.x && v.y === end.y));
+  if (!connected) startPipe({ ...end });
 }
 
 export function placeComponent(type, pos) {
